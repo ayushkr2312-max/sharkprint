@@ -22,12 +22,12 @@ const SCENES: Scene[] = [
 const CLIPS: Record<string, [number, [string, string, string]?]> = {
   '1v3 to close out map two': [0, ['One left, ', 'three', ' on him']],
   'Kai calls the final round': [4, ['Everyone on ', 'B', '']],
-  'Highlights: 2:1 against Orca': [3],
-  'Orca on Saturday: last time we met': [5, ['Last time: ', '13', ' to 11']],
+  'Highlights: 2:1 against Team Vision': [3],
+  'Team Vision on Saturday: last time we met': [5, ['Last time: ', '13', ' to 11']],
   'The ace nobody saw coming': [1, ['That’s ', 'five', '']],
   'Comms from the deciding round': [2, ['Hold. Hold. ', 'Go', '']],
   'The opening duel, slowed down': [5, ['Watch the ', 'crosshair', '']],
-  'Inside the scrim before Orca': [4, ['Run it ', 'again', '']],
+  'Inside the scrim before Team Vision': [4, ['Run it ', 'again', '']],
   'Live from the server': [1, ['We’re ', 'live', '']],
   'Round 24': [3, ['Round ', '24', '']],
   'The week, in six minutes': [0],
@@ -38,7 +38,7 @@ const CHAPTERS = [0.17, 0.42, 0.63, 0.86];
 const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const pts = (a: number[][]) => a.map((p) => p.map((n) => n.toFixed(1)).join(',')).join(' ');
 
-function Frame({ k, wide }: { k: number; wide?: boolean }) {
+export function Frame({ k, wide }: { k: number; wide?: boolean }) {
   const W = wide ? 160 : 90;
   const H = wide ? 90 : 160;
   const sc = SCENES[k % SCENES.length];

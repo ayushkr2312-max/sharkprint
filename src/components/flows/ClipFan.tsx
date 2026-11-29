@@ -27,7 +27,7 @@ export function ClipFan() {
         </div>
         <div className="grid gap-3 p-4">
           <p className="flex items-center justify-between font-display text-[22px] font-bold">
-            <span>Your Org</span><span className="text-strike">2 : 1</span><span className="text-ink-60">Orca</span>
+            <span>Your Org</span><span className="text-strike">2 : 1</span><span className="text-ink-60">Team Vision</span>
           </p>
           <span aria-hidden="true" className="relative grid aspect-video place-items-center overflow-hidden rounded-[10px] bg-abyss">
             <svg viewBox="0 0 24 24" className="size-9 rounded-full bg-white/15 p-2 text-white"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>

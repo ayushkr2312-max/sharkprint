@@ -10,10 +10,10 @@ import { i, pad, pillarOf, PillarShell } from './Shell';
 // question it takes, the report with its evidence lifted out from under redaction bars, the
 // four steps from question to call beside its loop, and the reports by when you need them.
 
-const QUESTIONS = ['Should we sign Team Vanta?', 'How do we beat Orca on Saturday?', 'Who should coach our roster?', 'Who fills the open spot on our team?', 'Where should we expand next?'];
+const QUESTIONS = ['Should we sign Team Vanta?', 'How do we beat Team Vision on Saturday?', 'Who should coach our roster?', 'Who fills the open spot on our team?', 'Where should we expand next?'];
 const KINDS: [string, string, string][] = [
   ['Roster report', 'Should we sign Team Vanta?', 'Results, trajectory, depth and how the five play together, with a recommendation.'],
-  ['Opponent prep', 'How do we beat Orca on Saturday?', 'How they play, who to watch, and what to pick and ban.'],
+  ['Opponent prep', 'How do we beat Team Vision on Saturday?', 'How they play, who to watch, and what to pick and ban.'],
   ['Staff report', 'Who should coach our roster?', 'Each candidate judged on what their teams actually did.'],
   ['Player report', 'Who fills the open spot on our team?', 'Candidates weighed on form, role and how they’d fit the four you have.'],
   ['Market report', 'Where should we expand next?', 'The games and regions worth entering, and who’s rising in them.'],

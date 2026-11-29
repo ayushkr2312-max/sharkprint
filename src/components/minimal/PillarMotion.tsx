@@ -157,31 +157,89 @@ export function PillarMotion() {
       });
     }
 
-    // Content: a playhead runs along the stream as you scroll and finds its moments.
-    const tape = document.querySelector<HTMLElement>('[data-tape]');
-    if (tape) {
-      const bar = tape.querySelector<HTMLElement>('.ct-tape__bar')!, head = tape.querySelector<HTMLElement>('.ct-tape__head')!;
-      const marks = $$('.ct-tape__mark', tape), found = tape.querySelector<HTMLElement>('[data-found]')!;
-      tie(tape, 'top 78%', 'bottom 45%', (p) => {
-        tape.style.setProperty('--p', p.toFixed(4));
-        head.style.transform = `translateX(${(p * bar.clientWidth).toFixed(1)}px)`;
-        let n = 0;
-        marks.forEach((m) => { const on = p >= Number(m.dataset.at); m.toggleAttribute('data-on', on); if (on) n++; });
-        found.textContent = String(n);
+    // Content, VOD to post: the spine fills down to the line the stages' numbers ride on, each
+    // stage lights as it comes up, and its picture plays its part as it crosses the screen.
+    let fitSpineRef = () => {};
+    const flow = document.querySelector<HTMLElement>('[data-flow]');
+    if (flow) {
+      const spine = flow.querySelector<HTMLElement>('.fl-spine')!;
+      const stages = $$('[data-stage]', flow);
+      const nodeOf = (li: HTMLElement) => li.querySelector<HTMLElement>('.fl-node')!;
+      // The spine runs from the first number's centre to the last one's (measured off the stages,
+      // since the numbers themselves ride down as you scroll).
+      const span = () => {
+        const half = nodeOf(stages[0]).offsetHeight / 2, last = stages[stages.length - 1];
+        return [stages[0].offsetTop + half, last.offsetTop + half];
+      };
+      const fitSpine = () => {
+        const [a, b] = span();
+        spine.style.top = `${a}px`;
+        spine.style.bottom = 'auto';
+        spine.style.height = `${b - a}px`;
+      };
+      fitSpine();
+      fitSpineRef = fitSpine;
+      ScrollTrigger.addEventListener('refreshInit', fitSpine);
+      const line = () => navH() + 40 + nodeOf(stages[0]).offsetHeight / 2;
+      ScrollTrigger.create({
+        trigger: flow, start: () => `top+=${span()[0]} ${line()}px`, end: () => `top+=${span()[1]} ${line()}px`, invalidateOnRefresh: true,
+        onUpdate: (s) => spine.style.setProperty('--p', s.progress.toFixed(4)),
       });
+      stages.forEach((li) => ScrollTrigger.create({ trigger: li, start: 'top 68%', onToggle: (s) => li.toggleAttribute('data-on', s.isActive), end: 'max' }));
+
+      // 02: the read head runs along the VOD, flags the peaks and writes the transcript.
+      const scan = flow.querySelector<HTMLElement>('[data-scan]');
+      if (scan) {
+        const flags = $$('.fl-flag', scan), lines = $$('.fl-scan__words li', scan);
+        const nFlags = scan.querySelector<HTMLElement>('[data-flags]')!, nWords = scan.querySelector<HTMLElement>('[data-words]')!;
+        tie(scan, 'top 75%', 'bottom 45%', (p) => {
+          scan.style.setProperty('--p', p.toFixed(4));
+          let n = 0;
+          flags.forEach((f) => { const on = p >= Number(f.dataset.at); f.toggleAttribute('data-on', on); if (on) n++; });
+          lines.forEach((l) => l.toggleAttribute('data-on', p >= Number(l.dataset.at)));
+          nFlags.textContent = String(n);
+          nWords.textContent = Math.round(p * 24312).toLocaleString('en-GB');
+        });
+      }
+
+      // 03: the short comes apart into its layers.
+      const stack = flow.querySelector<HTMLElement>('[data-stack]');
+      if (stack) tie(stack, 'top 85%', 'center 40%', (p) => stack.style.setProperty('--p', smooth(c01(p)).toFixed(4)));
+
+      // 04: the clips are approved one by one, and one goes back with a note.
+      const review = flow.querySelector<HTMLElement>('[data-review]');
+      if (review) {
+        const rows = $$('.fl-rev__list li', review), nOk = review.querySelector<HTMLElement>('[data-approved]')!;
+        tie(review, 'top 70%', 'bottom 60%', (p) => {
+          const done = Math.round(p * rows.length);
+          let ok = 0;
+          rows.forEach((r, k) => { r.toggleAttribute('data-done', k < done); if (k < done && !r.hasAttribute('data-note')) ok++; });
+          nOk.textContent = String(ok);
+        });
+      }
     }
 
-    // Content: the page holds while the week slides past, Monday to Sunday (wide screens; on a
-    // phone the week scrolls sideways under your thumb).
-    const weekPin = document.querySelector<HTMLElement>('.ct-week__pin');
-    const track = weekPin?.querySelector<HTMLElement>('.ct-week__track');
-    const view = weekPin?.querySelector<HTMLElement>('.ct-week__viewport');
-    if (wide && weekPin && track && view) {
-      const dist = () => Math.max(0, track.scrollWidth - view.clientWidth);
-      gsap.to(track, {
-        x: () => -dist(), ease: 'none',
-        scrollTrigger: { trigger: weekPin, start: () => `top ${navH()}px`, end: () => `+=${dist() * 1.1}`, pin: true, scrub: 0.6, invalidateOnRefresh: true, refreshPriority: 1 },
-      });
+    // Content, without and with: each row flips as it comes up the screen.
+    $$('[data-cmp]').forEach((row) => ScrollTrigger.create({ trigger: row, start: 'top 72%', end: 'max', onToggle: (s) => row.toggleAttribute('data-on', s.isActive) }));
+
+    // Content, what you get: the month's clip count keeps ticking up once it's on screen.
+    const tally = document.querySelector<HTMLElement>('[data-tally]');
+    if (tally) {
+      let n = Number(tally.dataset.tally);
+      const bump = () => {
+        n += 1;
+        tally.textContent = String(n);
+        tally.removeAttribute('data-bump');
+        void tally.offsetWidth;
+        tally.setAttribute('data-bump', '');
+        timers.push(window.setTimeout(bump, 1800 + Math.random() * 1600));
+      };
+      const tallyIo = new IntersectionObserver((entries) => {
+        if (!entries[0].isIntersecting) return;
+        tallyIo.disconnect();
+        timers.push(window.setTimeout(bump, 1200));
+      }, { threshold: 0.5 });
+      tallyIo.observe(tally);
     }
 
     // Platforms: the page holds while one site is built, step by step.
@@ -212,6 +270,7 @@ export function PillarMotion() {
       countIo.disconnect();
       timers.forEach((t) => clearTimeout(t));
       lockTl?.kill();
+      ScrollTrigger.removeEventListener('refreshInit', fitSpineRef);
       if (!deck) return;
       deck.removeEventListener('pointerover', onOver);
       deck.removeEventListener('focusin', onOver);

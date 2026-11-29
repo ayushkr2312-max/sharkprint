@@ -178,7 +178,7 @@ export const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 export const MATCH_DAY = 5;
 export const WEEK: Record<Pillar, [number, string][]> = {
   engine: [[0, 'Weekend VODs logged'], [1, 'Shorts batch out'], [5, 'Match clips out'], [6, 'Highlights video']],
-  intel: [[0, 'Scrim review'], [1, 'Roster report: Vanta'], [3, 'Opponent prep: Orca']],
+  intel: [[0, 'Scrim review'], [1, 'Roster report: Vanta'], [3, 'Opponent prep: Team Vision']],
   command: [[0, 'Socials synced'], [3, 'Partner post reminder'], [5, 'Match-day dashboard'], [6, 'Week in numbers']],
   forge: [[1, 'Roster page updated'], [3, 'Match page live'], [6, 'Results on the site']],
   studio: [[0, 'Creator schedules out'], [4, 'Watch party booked'], [6, 'Creator clips filed']],

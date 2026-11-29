@@ -36,7 +36,7 @@ function Build() {
         <div className="pf-blk pf-blk--next">
           <span className="pf-fill">
             <span className="s-h"><span className="pf-next__la">Next match</span><span className="pf-next__lb">Result</span></span>
-            <span className="pf-next__a">Orca, Saturday</span>
+            <span className="pf-next__a">Team Vision, Saturday</span>
             <span className="pf-next__b">Won 2:1</span>
           </span>
         </div>

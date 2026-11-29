@@ -9,7 +9,7 @@ const SHEET: [string, string, string][] = [
   ['16:30', 'Warm-up scrim', 'Done'],
   ['17:45', 'Comms and tech check', 'Done'],
   ['18:30', 'Opponent brief from Intel', 'Now'],
-  ['19:00', 'Match vs Orca, best of three', 'Next'],
+  ['19:00', 'Match vs Team Vision, best of three', 'Next'],
   ['21:30', 'Clips, player posts, sponsor shout', 'Queued'],
 ];
 const at = (t: string, dh: number) => {
@@ -32,7 +32,7 @@ export function RunSheet() {
       <figure className="app" aria-label="Match-day run-sheet with every time shown in each player’s timezone (sample)">
         <div className="app-bar">
           <b className="font-display text-[18px] font-bold">Match day</b>
-          <span className="text-[13px] text-ink-60">Sat 9 Nov · Valorant · vs Orca</span>
+          <span className="text-[13px] text-ink-60">Sat 9 Nov · Valorant · vs Team Vision</span>
           <span className="ml-auto rounded-full bg-creme-deep px-2 py-0.5 text-[11px] font-semibold text-ink-60">Sample</span>
         </div>
         <p className="px-4 pt-2.5 text-[12.5px] font-semibold text-strike md:hidden">Swipe for each player’s local time →</p>

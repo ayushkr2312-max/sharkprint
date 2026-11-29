@@ -35,7 +35,7 @@ function Chip({ x, y, w, label, cls }: { x: number; y: number; w: number; label:
 const A_SUBJECTS = [
   { q: 'Should we sign Team Vanta?', title: 'Roster report', sub: 'Team Vanta', rows: [['Results', 0.78], ['Trajectory', 0.9], ['Teamwork', 0.86], ['Fit', 0.84]], v: 'Recommend: sign' },
   { q: 'Who should coach our roster?', title: 'Staff report', sub: 'Three coaches', rows: [['Results', 0.84], ['Growth', 0.9], ['Comms', 0.76], ['Fit', 0.86]], v: 'Shortlist: 2 of 3' },
-  { q: 'How do we beat Orca on Saturday?', title: 'Opponent prep', sub: 'Orca, last 20', rows: [['Map pool', 0.7], ['Openings', 0.82], ['Clutch', 0.64], ['Weak spots', 0.9]], v: 'Game plan ready' },
+  { q: 'How do we beat Team Vision on Saturday?', title: 'Opponent prep', sub: 'Team Vision, last 20', rows: [['Map pool', 0.7], ['Openings', 0.82], ['Clutch', 0.64], ['Weak spots', 0.9]], v: 'Game plan ready' },
   { q: 'Where should we expand next?', title: 'Market report', sub: 'Three regions', rows: [['Audience', 0.82], ['Talent', 0.7], ['Rivals', 0.58], ['Cost', 0.74]], v: 'Expand: 1 of 3' },
 ] as const;
 const A_SRC = ['Results', 'VODs', 'Stats', 'The scene'];
@@ -371,7 +371,7 @@ const platforms: Spec = {
       {P_BLOCKS.slice(2, 5).map(([k, x, y, w, h]) => <rect key={k} x={x} y={y} width={w} height={h} rx="6" className="f-rule p-fill" />)}
       <g className="p-fill">
         <rect x="16.75" y="218.75" width="266.5" height="34.5" rx="6" className="f-paper s-rule" />
-        <text x="32" y="241" className="t t-ink p-res">Next: Orca, Saturday</text>
+        <text x="32" y="241" className="t t-ink p-res">Next: Team Vision</text>
       </g>
       <g className="p-live">
         <rect x="232" y="226" width="44" height="20" rx="10" className="f-blue" />
@@ -397,7 +397,7 @@ const platforms: Spec = {
       .set(q('.p-fill'), { opacity: 0, y: 6 }, 0)
       .set(q('.p-page'), { opacity: 0, x: -36 }, 0)
       .set([...q('.p-live'), ...q('.p-drop')], { opacity: 0, scale: 0.7, transformOrigin: '50% 50%' }, 0)
-      .call(() => { res.textContent = 'Next: Orca, Saturday'; }, [], 0)
+      .call(() => { res.textContent = 'Next: Team Vision'; }, [], 0)
       // Plan
       .to(q('.p-wire'), { opacity: 1, duration: 0.35, stagger: 0.12 }, 0.1)
       // Build
@@ -408,7 +408,7 @@ const platforms: Spec = {
       .to(q('.p-live'), { opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out' }, 2 * D + 0.9)
       // Run: the result comes in and a drop goes live, with no one touching the site
       .to(res, { opacity: 0, duration: 0.2 }, 3 * D + 0.2)
-      .call(() => { res.textContent = 'Won 2:1 against Orca'; }, [], 3 * D + 0.42)
+      .call(() => { res.textContent = 'Won 2:1 against Team Vision'; }, [], 3 * D + 0.42)
       .to(res, { opacity: 1, duration: 0.3 }, 3 * D + 0.45)
       .to(q('.p-drop'), { opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out' }, 3 * D + 0.8)
       .to([...q('.p-fill'), ...q('.p-page'), ...q('.p-live'), ...q('.p-drop')], { opacity: 0, duration: 0.35 }, 4 * D - 0.45);

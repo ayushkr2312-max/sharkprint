@@ -126,8 +126,8 @@ function Dashboard() {
 /* ------------------------------------------------------------------ Content: a week of posts */
 const CLIPS = [
   { t: '0:28', cap: '1v3 to close out map two', ch: 'TikTok', views: '48K views' },
-  { t: '0:41', cap: 'Orca on Saturday: last time we met', ch: 'Instagram', views: '22K views' },
-  { t: '8:12', cap: 'Highlights: 2:1 against Orca', ch: 'YouTube', views: '31K views', wide: true },
+  { t: '0:41', cap: 'Team Vision on Saturday: last time we met', ch: 'Instagram', views: '22K views' },
+  { t: '8:12', cap: 'Highlights: 2:1 against Team Vision', ch: 'YouTube', views: '31K views', wide: true },
   { t: '0:19', cap: 'Kai calls the final round', ch: 'Shorts', views: '64K views' },
 ];
 const PLAN: [string, string][] = [['Mon', 'Shorts x3'], ['Tue', 'Highlights'], ['Wed', 'Clips x2'], ['Thu', 'Stream clips'], ['Fri', 'Hype short'], ['Sat', 'Live clips'], ['Sun', 'Recap']];
@@ -214,12 +214,12 @@ function Site() {
         <div className="site__hero">
           <p className="site__kicker">Season 4</p>
           <p className="site__title">Starts Friday.</p>
-          <p className="site__sub">Opening match against Orca, 18:00</p>
+          <p className="site__sub">Opening match against Team Vision, 18:00</p>
         </div>
         <div className="site__next">
           <h4 className="s-h">Last result</h4>
           <p className="site__score">Won 2:1</p>
-          <p className="site__vs">against Orca, Saturday</p>
+          <p className="site__vs">against Team Vision, Saturday</p>
         </div>
         <div className="site__roster">
           <h4 className="s-h">Roster</h4>

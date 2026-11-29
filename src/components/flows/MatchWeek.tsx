@@ -15,7 +15,7 @@ const ITEMS: { lane: Pillar; day: number; what: string }[] = [
   { lane: 'engine', day: 5, what: 'Match clips out' },
   { lane: 'engine', day: 6, what: 'Highlights video' },
   { lane: 'intel', day: 0, what: 'Scrim review' },
-  { lane: 'intel', day: 2, what: 'Opponent pack: Orca' },
+  { lane: 'intel', day: 2, what: 'Opponent pack: Team Vision' },
   { lane: 'intel', day: 4, what: 'Pre-match brief' },
   { lane: 'command', day: 0, what: 'Socials synced' },
   { lane: 'command', day: 3, what: 'Sponsor post reminder' },
