@@ -26,7 +26,7 @@ export const PILLAR_PAGES: PillarPage[] = [
   {
     id: 'intel', slug: 'analyst',
     headline: 'Know before you sign, hire or play.',
-    lead: 'Analyst gathers the data on any roster, player, staff member or opponent you’re weighing and writes it up as a report with a recommendation. Most of it comes from public results, VODs and stats, so you don’t have to hand anything over to start.',
+    lead: 'Sightline gathers the data on any roster, player, staff member or opponent you’re weighing and writes it up as a report with a recommendation. Most of it comes from public results, VODs and stats, so you don’t have to hand anything over to start.',
     gains: [
       'Each report weighs results, form, depth and how a team holds up under pressure, and ends with a recommendation you can defend to your staff or your investors.',
       'Before every match your coach gets the opponent broken down: how they play, who to watch, what they pick and ban, and where they’ve lost before.',
@@ -77,7 +77,7 @@ export const PILLAR_PAGES: PillarPage[] = [
       caption: 'Sample numbers for a fictional org.',
     },
     pairs: {
-      intel: 'Analyst’s reports are filed here, next to the results that followed.',
+      intel: 'Sightline’s reports are filed here, next to the results that followed.',
       engine: 'Every post’s reach lands here as it grows.',
       studio: 'Creator reach and deliverables count toward your totals.',
       forge: 'Site and store traffic feeds the same dashboard.',
@@ -110,7 +110,7 @@ export const PILLAR_PAGES: PillarPage[] = [
       caption: 'Sample posts for a fictional org.',
     },
     pairs: {
-      intel: 'Analyst’s prep gives match day its storylines.',
+      intel: 'Sightline’s prep gives match day its storylines.',
       command: 'Every post’s reach shows up in HQ.',
       studio: 'Your creators’ clips go into the same library and calendar.',
       forge: 'Highlights fill your site’s match pages.',

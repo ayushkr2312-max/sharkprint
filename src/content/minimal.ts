@@ -5,7 +5,7 @@ import type { Pillar } from '@/components/ui/Icon';
 
 export const HERO = {
   title: ['Play above', 'your weight.'],
-  lead: 'The team behind your team: analysis, numbers, content, creators and sites.',
+  lead: 'The team behind your team',
 };
 
 export const STATEMENT =
@@ -25,7 +25,7 @@ export type PillarInfo = {
 // then the reach, the creators and the presence. Every option is one the site describes.
 export const PILLARS: PillarInfo[] = [
   {
-    id: 'intel', name: 'Analyst', kind: 'Your data department',
+    id: 'intel', name: 'Sightline', kind: 'Your data department',
     line: 'We gather data on any team, player, staff member or opponent you’re weighing and turn it into reports you can act on, so your signings, hires and match prep rest on evidence.',
     gains: ['Sign rosters, players and staff on evidence', 'Walk into every match with a plan', 'Know where to grow before you commit'],
     caps: [
@@ -129,8 +129,6 @@ export const WALLS: { name: string; cost: string; pillar: Pillar; fix: string }[
   { name: 'A site smaller than the team', cost: 'A partner looks you up before replying, and an old site makes a good team look small.', pillar: 'forge', fix: 'A site, store and tools that look the part.' },
 ];
 
-export const CAP_COUNT = PILLARS.reduce((n, p) => n + p.caps.reduce((m, g) => m + g.items.length, 0), 0);
-
 // What the work is built from. Most of it is public already; the last row only joins if the
 // org chooses to add it. Each source says what it becomes, pillar by pillar.
 export type Source = { id: string; name: string; line: string; optional?: boolean; feeds: Partial<Record<Pillar, string>> };
@@ -164,15 +162,6 @@ export const SOURCES: Source[] = [
   } },
 ];
 
-// What each pillar hands back, in a few words.
-export const OUTPUTS: Record<Pillar, string> = {
-  intel: 'Reports to sign, hire and prepare',
-  command: 'Your org live, and reports to share',
-  engine: 'Video and posts for every channel',
-  forge: 'Sites that keep themselves current',
-  studio: 'Signing and running creators',
-};
-
 // A sample match week: what each pillar hands over, by day (0 is Monday). Match on Saturday.
 export const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 export const MATCH_DAY = 5;
@@ -183,57 +172,3 @@ export const WEEK: Record<Pillar, [number, string][]> = {
   forge: [[1, 'Roster page updated'], [3, 'Match page live'], [6, 'Results on the site']],
   studio: [[0, 'Creator schedules out'], [4, 'Watch party booked'], [6, 'Creator clips filed']],
 };
-
-export const INSIDERS: [string, string][] = [
-  ['Software drafts it', 'Automations build the first draft of every report, dashboard and post.'],
-  ['An insider checks it', 'Someone who has worked inside an esports org fixes what’s off.'],
-  ['You get it, signed', 'Every piece reaches you with the name of the person who checked it.'],
-];
-
-export const STEPS: [string, string][] = [
-  ['Discovery', 'We learn how your org runs today, from what’s public and what you choose to tell us, and what next season should look like.'],
-  ['Blueprint', 'A plan for what to build first and why, with the cost before anything starts.'],
-  ['Build and automate', 'We build it and wire up the automations. Insiders review every piece.'],
-  ['Launch', 'Your staff trained on it, and the docs handed over.'],
-  ['Optimise', 'A report every month, and changes based on what it shows.'],
-];
-
-// The questions an org asks first, grouped. Answers stay inside what the rest of the site
-// already promises; nothing here commits to a price, a turnaround or a sponsor.
-export const FAQ: { group: string; items: [string, string][] }[] = [
-  {
-    group: 'What it is',
-    items: [
-      ['What does Sharkprint actually do?', 'It runs the work around your teams that most orgs never have enough people for. Analyst is your data department, with reports on any roster, player, staff member or opponent you’re weighing. HQ keeps your numbers live and your partner and investor reports ready. Content turns every match and stream into posts for every channel. Creators runs your creator program, and Platforms builds your site, store and tools. All five work from the same numbers, and you deal with one partner.'],
-      ['Do we need all five pillars?', 'No. Most orgs start with the one that would change the most this season and add others when they pay off. Each pillar works on its own, and each one you add feeds the same numbers, so your reports get more complete.'],
-      ['Is this just AI?', 'No. Automation does the repetitive part, like finding the moments in hours of VOD or keeping six social accounts in sync. People who have worked inside esports orgs choose the clips, check the reports and sign off every piece before it reaches you.'],
-      ['How is this different from an agency or freelancers?', 'An agency or a freelancer usually covers one job, with its own tools and its own numbers. Sharkprint runs five jobs on one system, so your reports, content, creator program and site all work from the same numbers, and you have one partner to talk to.'],
-    ],
-  },
-  {
-    group: 'Working together',
-    items: [
-      ['We’re a small org. Is this for us?', 'Yes. It’s built for orgs that want to look and play bigger than their headcount. Most start small, with one pillar sized to what they need now, and add the rest when it pays off.'],
-      ['Do we have to replace the tools we use?', 'No. We work alongside what you already use, and only suggest replacing something when it costs more than it gives. That decision stays yours.'],
-      ['Do we have to hand over our data?', 'No. Most of what we work from is already public: match results, VODs, streams and socials. We turn it into stats, intel and content for you. If you choose to share more, like scrim footage or partner details, it stays yours and is used only for your work.'],
-      ['What happens after launch?', 'Your staff are trained on everything and get the documentation. Every month you get a report on what’s working, and we adjust the systems based on what it shows.'],
-    ],
-  },
-  {
-    group: 'Ownership and money',
-    items: [
-      ['Who owns the site, the data and the accounts?', 'You do. Most of the data we use comes from public sources, from match results and VODs to streams and socials, and we turn it into usable stats, intel and content for you. Anything we build is set up in your accounts, not ours, with the documentation, so nothing is ever locked to us.'],
-      ['Do you find sponsors or investors for us?', 'No, and we won’t promise to. You get the live numbers, pitch decks, partner recaps and investor updates they ask for, so the figures hold up when you pitch them yourself.'],
-      ['Why aren’t prices listed?', 'Because every org starts somewhere different. You get a written plan with the cost before anything is built, so you never pay for work you haven’t seen priced.'],
-      ['How does it start?', 'With a conversation about your org: your rosters, your tools and what next season should look like. From that comes a plan for what to build first, and what it costs, in writing.'],
-    ],
-  },
-];
-
-export const NAV: [string, string][] = [
-  ['Pillars', '#pillars'],
-  ['Sources', '#sources'],
-  ['Match week', '#week'],
-  ['How we work', '#process'],
-  ['Questions', '#faq'],
-];

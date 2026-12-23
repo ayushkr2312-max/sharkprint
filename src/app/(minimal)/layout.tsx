@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   // The link preview: the hero's headline, its blue O with the shark, the wordmark and the five
   // pillars, on black. Imported, so its URL changes with it and chat apps fetch the new one.
-  ...share(title, description, { image: card, alt: 'Play above your weight. Finishers Sharkprint, the team behind your team: Analyst, HQ, Content, Creators and Platforms.' }),
+  ...share(title, description, { image: card, alt: 'Play above your weight. Finishers Sharkprint, the team behind your team: Sightline, HQ, Content, Creators and Platforms.' }),
 };
 
 // Light blue: the browser bar on phones, and the strip down the side of a link preview in Discord.

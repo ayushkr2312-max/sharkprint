@@ -54,7 +54,7 @@
 .an-file dt { color: var(--color-muted); }
 .an-file dd { margin: 0; font-weight: 600; }
 @media (max-width: 64rem) { .an-hero__grid { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 40rem) { .an-ask { padding: 14px 18px; } }
+@media (max-width: 40rem) { .an-hero__name { font-size: 14.2vw; } .an-ask { gap: var(--space-sm); padding: 14px 18px; font-size: clamp(0.75rem, 3.75vw, 1.25rem); } }
 
 .an-qs__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
 .an-qs__grid li { grid-column: span 2; display: grid; align-content: space-between; gap: var(--space-lg); min-height: 220px; padding: var(--space-xl); border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
