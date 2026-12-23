@@ -9,10 +9,12 @@ import { Motion } from '@/components/minimal/Motion';
 import { SharkMark } from '@/components/ui/Icon';
 import { START, SWITCHES } from '@/content/home';
 import { HERO, PILLARS } from '@/content/minimal';
+import { PILLAR_PAGES } from '@/content/pillarPages';
 import './home.css';
 
 const i = (n: number) => ({ '--i': n }) as CSSProperties;
-const slug = (p: (typeof PILLARS)[number]) => p.name.toLowerCase();
+// The address is the page's own, whatever the pillar is called.
+const slug = (p: (typeof PILLARS)[number]) => PILLAR_PAGES.find((page) => page.id === p.id)!.slug;
 const NAV = PILLARS.map((p) => [p.name, '#' + slug(p)] as [string, string]);
 
 /** Sharkprint as one flow chart. The headline opens onto a set of scales, then a single line runs
